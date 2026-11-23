@@ -1,3 +1,5 @@
+import PortfolioButton from "./Buttons.jsx";
+
 const projects = [
   {
     title: "Leafora",
@@ -56,38 +58,55 @@ const getProjectRoute = (slug) => `${import.meta.env.BASE_URL}#/projects/${slug}
 
 function Projects() {
   return (
-    <section id="projects" className="projects">
+    <section id="projects" className="projects section-tint">
       <div className="container reveal">
-        <h2 className="section-title">UI/UX Case Studies</h2>
+        <div className="projects-heading">
+          <div>
+            <p className="section-label">Selected Work</p>
+            <h2 className="section-title">UI/UX Case Studies</h2>
+          </div>
+        </div>
         <div className="projects-grid">
-          {projects.map((project) => (
-            <article className={`project-card card ${project.slug === "fixnow" ? "fixnow-project-card" : ""}`} key={project.title}>
+          {projects.map((project, index) => (
+            <article className="project-card card" key={project.title}>
               <div
                 className={`project-thumb ${project.className}`}
                 role="img"
                 aria-label={`${project.title} ${project.subtitle} thumbnail`}
               >
-                <span>{project.title}</span>
+                <span className="project-thumb-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")} <span>/</span> SELECTED WORK
+                </span>
                 {project.preview && (
-                  <span className={`project-preview-phones ${project.previewLayout === "desktop" ? "is-desktop" : ""}`} aria-hidden="true">
-                    {project.preview.map((screen) => (
-                      <img src={`${import.meta.env.BASE_URL}${screen}`} alt="" loading="lazy" decoding="async" key={screen} />
+                  <span className={`project-preview-screens ${project.previewLayout === "desktop" ? "is-desktop" : "is-mobile"}`} aria-hidden="true">
+                    {project.preview.map((screen, screenIndex) => (
+                      <img
+                        className={`project-preview-screen project-preview-screen-${screenIndex + 1}`}
+                        src={`${import.meta.env.BASE_URL}${screen}`}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        key={screen}
+                      />
                     ))}
                   </span>
                 )}
               </div>
               <div className="project-body">
-                <h3>
-                  {project.title} - {project.subtitle}
-                </h3>
-                <p>{project.description}</p>
+                <div className="project-title-group">
+                  <h3>{project.title}</h3>
+                  <p className="project-subtitle">{project.subtitle}</p>
+                </div>
+                <p className="project-description">{project.description}</p>
                 {project.tags && (
                   <ul className="project-tags" aria-label={`${project.title} project tags`}>
                     {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
                 )}
                 {project.slug ? (
-                  <a href={getProjectRoute(project.slug)}>View Case Study</a>
+                  <PortfolioButton href={getProjectRoute(project.slug)} variant="secondary">
+                    View Case Study
+                  </PortfolioButton>
                 ) : (
                   <span className="project-link-disabled">Coming Soon</span>
                 )}

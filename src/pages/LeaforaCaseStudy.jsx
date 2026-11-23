@@ -10,16 +10,17 @@ import {
 } from "lucide-react";
 import Header from "../components/Header.jsx";
 import PortfolioButton from "../components/Buttons.jsx";
+import { createCaseStudyNavLinks } from "../components/caseStudyNavigation.js";
 
 const base = `${import.meta.env.BASE_URL}leafora/`;
-const figmaUrl = "https://www.figma.com/design/sVUkrjUmGhL0OfAodTo12S/Leafora?node-id=0-1";
+const figmaUrl = "https://www.figma.com/design/sVUkrjUmGhL0OfAodTo12S/Leafora?node-id=0-1&t=krzZgT93EqVXexno-1";
 
-const navLinks = [
-  { id: "leafora-overview", label: "Overview" },
-  { id: "leafora-journey", label: "Journey" },
-  { id: "leafora-screens", label: "Screens" },
-  { id: "leafora-system", label: "Visual system" },
-];
+const navLinks = createCaseStudyNavLinks({
+  overview: "leafora-overview",
+  journey: "leafora-journey",
+  screens: "leafora-screens",
+  visualSystem: "leafora-system",
+});
 
 const projectDetails = [
   ["Project type", "Mobile shopping app concept"],
@@ -204,10 +205,10 @@ function LeaforaCaseStudy() {
           <div className="leafora-style-panel">
             <div className="leafora-style-intro"><p className="case-study-kicker">Visual design</p><h3>Plant imagery meets clear shopping details.</h3><p>The screens pair leafy product photography with restrained green accents, light surfaces, serif display headings, and straightforward sans-serif interface text.</p></div>
             <div className="leafora-palette" aria-label="Approximate palette based on the supplied screens">
-              <div><span className="leafora-swatch leafora-swatch-forest" /><strong>Forest green</strong></div>
-              <div><span className="leafora-swatch leafora-swatch-leaf" /><strong>Leaf green</strong></div>
-              <div><span className="leafora-swatch leafora-swatch-sage" /><strong>Soft sage</strong></div>
-              <div><span className="leafora-swatch leafora-swatch-paper" /><strong>Warm white</strong></div>
+              <div><span className="leafora-swatch leafora-swatch-forest" /><strong>Olive ink</strong></div>
+              <div><span className="leafora-swatch leafora-swatch-leaf" /><strong>Portfolio olive</strong></div>
+              <div><span className="leafora-swatch leafora-swatch-sage" /><strong>Warm gold</strong></div>
+              <div><span className="leafora-swatch leafora-swatch-paper" /><strong>Warm paper</strong></div>
             </div>
           </div>
           <div className="leafora-component-grid">
@@ -224,7 +225,6 @@ function LeaforaCaseStudy() {
           <div><p className="case-study-kicker">Keep exploring</p><h2>More product design work</h2><p>Return to the project collection or view FixNow, another mobile app concept.</p></div>
           <div className="leafora-footer-actions">
             <PortfolioButton href={figmaUrl} target="_blank">View Figma Design</PortfolioButton>
-            <PortfolioButton href={`${import.meta.env.BASE_URL}#/projects/fixnow`} variant="secondary">Next: FixNow</PortfolioButton>
             <PortfolioButton href={`${import.meta.env.BASE_URL}#projects`} variant="secondary">Back to Projects</PortfolioButton>
           </div>
         </section>

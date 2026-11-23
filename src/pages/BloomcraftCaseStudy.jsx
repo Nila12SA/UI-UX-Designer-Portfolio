@@ -11,15 +11,16 @@ import {
 } from "lucide-react";
 import Header from "../components/Header.jsx";
 import PortfolioButton from "../components/Buttons.jsx";
+import { createCaseStudyNavLinks } from "../components/caseStudyNavigation.js";
 
 const base = `${import.meta.env.BASE_URL}bloomcraft/`;
 
-const navLinks = [
-  { id: "bloomcraft-overview", label: "Overview" },
-  { id: "bloomcraft-journey", label: "Journey" },
-  { id: "bloomcraft-screens", label: "Screens" },
-  { id: "bloomcraft-system", label: "Visual design" },
-];
+const navLinks = createCaseStudyNavLinks({
+  overview: "bloomcraft-overview",
+  journey: "bloomcraft-journey",
+  screens: "bloomcraft-screens",
+  visualSystem: "bloomcraft-system",
+});
 
 const projectDetails = [
   ["Project type", "Floral e-commerce concept"],
@@ -156,10 +157,10 @@ function BloomcraftCaseStudy() {
           <div className="bloomcraft-style-panel">
             <div className="bloomcraft-style-intro"><p className="case-study-kicker">Visual design</p><h3>Flower photography carries the story.</h3><p>The screens pair expressive floral imagery and a soft pink palette with bold, readable headings and simple navigation. Login and registration reuse the same visual treatment.</p></div>
             <div className="bloomcraft-palette" aria-label="Approximate palette based on the supplied screens">
-              <div><span className="bloomcraft-swatch bloomcraft-swatch-blush" /><strong>Blush pink</strong></div>
-              <div><span className="bloomcraft-swatch bloomcraft-swatch-rose" /><strong>Rose accent</strong></div>
-              <div><span className="bloomcraft-swatch bloomcraft-swatch-berry" /><strong>Deep floral backdrop</strong></div>
-              <div><span className="bloomcraft-swatch bloomcraft-swatch-white" /><strong>Form white</strong></div>
+              <div><span className="bloomcraft-swatch bloomcraft-swatch-blush" /><strong>Olive ink</strong></div>
+              <div><span className="bloomcraft-swatch bloomcraft-swatch-rose" /><strong>Portfolio olive</strong></div>
+              <div><span className="bloomcraft-swatch bloomcraft-swatch-berry" /><strong>Warm gold</strong></div>
+              <div><span className="bloomcraft-swatch bloomcraft-swatch-white" /><strong>Warm paper</strong></div>
             </div>
           </div>
           <div className="bloomcraft-component-grid">
@@ -175,7 +176,6 @@ function BloomcraftCaseStudy() {
         <section className="case-study-footer bloomcraft-footer">
           <div><p className="case-study-kicker">Keep exploring</p><h2>More product design work</h2><p>Return to the project collection or view Leafora, another commerce concept.</p></div>
           <div className="bloomcraft-footer-actions">
-            <PortfolioButton href={`${import.meta.env.BASE_URL}#/projects/leafora`} variant="secondary">Next: Leafora</PortfolioButton>
             <PortfolioButton href={`${import.meta.env.BASE_URL}#projects`} variant="secondary">Back to Projects</PortfolioButton>
           </div>
         </section>

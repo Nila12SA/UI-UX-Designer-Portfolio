@@ -17,15 +17,16 @@ import {
 } from "lucide-react";
 import Header from "../components/Header.jsx";
 import PortfolioButton from "../components/Buttons.jsx";
+import { createCaseStudyNavLinks } from "../components/caseStudyNavigation.js";
 
-const figmaUrl = "https://www.figma.com/design/C2gyu0LNkRNgvc2llpTCtJ/FixNow?node-id=0-1";
+const figmaUrl = "https://www.figma.com/design/C2gyu0LNkRNgvc2llpTCtJ/FixNow?node-id=0-1&t=Gh5awkq4W1tE2lV2-1";
 
-const navLinks = [
-  { id: "fixnow-overview", label: "Overview" },
-  { id: "fixnow-problem", label: "Problem" },
-  { id: "fixnow-flow", label: "Process" },
-  { id: "fixnow-design", label: "Design" },
-];
+const navLinks = createCaseStudyNavLinks({
+  overview: "fixnow-overview",
+  journey: "fixnow-flow",
+  screens: "fixnow-design",
+  visualSystem: "fixnow-system",
+});
 
 const projectDetails = [
   ["Project type", "Mobile UI/UX concept"],
@@ -155,7 +156,7 @@ function FixnowCaseStudy() {
           </div>
         </section>
 
-        <section className="case-study-section fixnow-section" id="fixnow-solution">
+        <section className="case-study-section fixnow-section" id="fixnow-flow">
           <div className="section-heading"><span className="section-number">03</span><h2>A guided request, with clarity at every step</h2></div>
           <div className="fixnow-booking-grid">
             {bookingSteps.map(([number, title, detail], index) => (
@@ -171,23 +172,14 @@ function FixnowCaseStudy() {
             <div><Clock3 size={20} /><strong>Understand status</strong><span>Pending response is separate from confirmed service</span></div>
             <div><Compass size={20} /><strong>Try another option</strong><span>Saved request details support a fresh professional choice</span></div>
           </div>
-        </section>
-
-        <section className="case-study-section fixnow-section" id="fixnow-flow">
-          <div className="section-heading"><span className="section-number">04</span><h2>From the scenario to a reusable system</h2></div>
-          <p className="fixnow-section-intro">The UX analysis starts from an assessment scenario, maps the customer path, and carries the same logic into the interface and component set. The assumptions about professional availability and response times are identified for future validation.</p>
           <div className="fixnow-process-track" aria-label="Problem definition, user flow, wireframes, high-fidelity UI, design system">
             {processSteps.map((step, index) => <div className="fixnow-process-step" key={step}><span>0{index + 1}</span><strong>{step}</strong>{index < processSteps.length - 1 && <ArrowRight size={17} aria-hidden="true" />}</div>)}
           </div>
-          <div className="fixnow-flow-branches">
-            <div><span className="fixnow-branch-label">Request path</span><p>Home → describe problem → set time and location → compare plumbers → review details → send request → view status</p></div>
-            <div><span className="fixnow-branch-label">Recovery path</span><p>If the plumber cannot accept → keep details and photos saved → choose another available plumber</p></div>
-          </div>
-          <p className="fixnow-analysis-note">The concept’s UX analysis is based on the assessment scenario and stated assumptions. It does not claim interviews or usability studies.</p>
+          <p className="fixnow-analysis-note">The UX analysis starts from an assessment scenario. Professional availability and response-time assumptions need future validation; no interviews or usability studies are claimed.</p>
         </section>
 
         <section className="case-study-section fixnow-section" id="fixnow-design">
-          <div className="section-heading"><span className="section-number">05</span><h2>The booking screens</h2></div>
+          <div className="section-heading"><span className="section-number">04</span><h2>The booking screens</h2></div>
           <p className="fixnow-section-intro">The final flow moves from service discovery to a saved-request recovery path. Screen descriptions below follow the named mobile frames in the FixNow file.</p>
           <div className="fixnow-screen-groups">
             {screenGroups.map(([number, title, detail, screens]) => (
@@ -200,7 +192,7 @@ function FixnowCaseStudy() {
             ))}
           </div>
           <div className="fixnow-design-decisions">
-            <div className="section-heading"><span className="section-number">06</span><h2>Key UX decisions</h2></div>
+            <div className="section-heading"><span className="section-number">05</span><h2>Key UX decisions</h2></div>
             <div className="fixnow-decision-grid">
               {decisions.map(([Icon, title, detail]) => <article key={title}><Icon size={21} aria-hidden="true" /><h3>{title}</h3><p>{detail}</p></article>)}
             </div>
@@ -208,7 +200,7 @@ function FixnowCaseStudy() {
         </section>
 
         <section className="case-study-section fixnow-section" id="fixnow-system">
-          <div className="section-heading"><span className="section-number">07</span><h2>A consistent design language</h2></div>
+          <div className="section-heading"><span className="section-number">06</span><h2>A consistent design language</h2></div>
           <div className="fixnow-system-panel">
             <div className="fixnow-system-copy"><p className="case-study-kicker">Design system</p><h3>Reusable pieces keep the journey familiar.</h3><p>The Figma Design System page organizes the mobile interface into repeatable controls and states, including services, professional cards, navigation, and booking progress.</p></div>
             <div className="fixnow-component-list">
@@ -218,7 +210,7 @@ function FixnowCaseStudy() {
         </section>
 
         <section className="case-study-section fixnow-section fixnow-reflection">
-          <div className="section-heading"><span className="section-number">08</span><h2>Reflection</h2></div>
+          <div className="section-heading"><span className="section-number">07</span><h2>Reflection</h2></div>
           <p>This concept demonstrates how a complex service request can be broken into manageable steps, how trust and pricing information can be made visible, and how a recovery path can preserve effort when the first booking attempt does not work out. Reusable components help carry those decisions consistently across the experience.</p>
         </section>
 
@@ -226,7 +218,6 @@ function FixnowCaseStudy() {
           <div><p className="case-study-kicker">Explore the project</p><h2>FixNow on Figma</h2><p>Open the source design for the mobile UI, design system, and UX analysis.</p></div>
           <div className="fixnow-footer-actions">
             <PortfolioButton href={figmaUrl} target="_blank">View Figma Design</PortfolioButton>
-            <PortfolioButton href={`${import.meta.env.BASE_URL}#/projects/leafora`} variant="secondary">Next: Leafora</PortfolioButton>
             <PortfolioButton href={`${import.meta.env.BASE_URL}#projects`} variant="secondary">Back to Projects</PortfolioButton>
           </div>
         </section>

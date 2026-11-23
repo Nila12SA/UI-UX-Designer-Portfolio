@@ -1,16 +1,17 @@
-import { Accessibility, ArrowRight, Check, Compass, Leaf, Users } from "lucide-react";
+import { Compass } from "lucide-react";
 import Header from "../components/Header.jsx";
 import PortfolioButton from "../components/Buttons.jsx";
+import { createCaseStudyNavLinks } from "../components/caseStudyNavigation.js";
 
 const tripzyAssetBase = `${import.meta.env.BASE_URL}tripzy/`;
+const figmaUrl = "https://www.figma.com/design/SZxD2Qzp0LHcGvDeMa3fe6/Tripzy-Group-?node-id=0-1&t=8qAIDdgBjgBFiPWr-1";
 
-const tripzyNavLinks = [
-  { id: "tripzy-overview", label: "Overview" },
-  { id: "tripzy-reference", label: "Reference" },
-  { id: "tripzy-feedback", label: "Feedback" },
-  { id: "tripzy-flow", label: "Flow" },
-  { id: "tripzy-ui", label: "UI" },
-];
+const tripzyNavLinks = createCaseStudyNavLinks({
+  overview: "tripzy-overview",
+  journey: "tripzy-user-flow",
+  screens: "tripzy-ui",
+  visualSystem: "tripzy-visual-system",
+});
 
 const improvementPoints = [
   "Clearer navigation to reduce confusion in a transportation booking flow.",
@@ -24,13 +25,6 @@ const learningPoints = [
   "Informal feedback from friends showed me how accessibility issues can be identified early in the process.",
   "Simplifying an interface can make it more useful for a wider range of users.",
   "Good design is not only about adding features, but also about reducing friction and improving clarity.",
-];
-
-const opportunitySteps = [
-  "Research familiar patterns",
-  "Review informal feedback",
-  "Simplify the journey",
-  "Improve accessibility",
 ];
 
 const tripzyScreenGroups = [
@@ -60,12 +54,19 @@ const tripzyScreenGroups = [
   },
 ];
 
+const tripzyComponents = [
+  ["Navigation", "Compact back headers and a persistent bottom tab bar keep key destinations within reach."],
+  ["Ride options", "Soft-surface cards and distinct illustrations make transport categories easier to scan."],
+  ["Primary action", "A full-width blue button makes the next step easy to identify."],
+  ["Accessibility choices", "Dedicated options give older adults and disabled riders a clear place in the journey."],
+];
+
 function TripzyCaseStudy() {
   return (
     <>
       <Header
         actionHref={`${import.meta.env.BASE_URL}#projects`}
-        actionLabel="Back to Portfolio"
+        actionLabel="Back to Projects"
         activeId="tripzy-overview"
         links={tripzyNavLinks}
       />
@@ -101,11 +102,8 @@ function TripzyCaseStudy() {
           </div>
         </section>
 
-        <section className="case-study-section" id="tripzy-project-summary">
-          <div className="section-heading">
-            <span className="section-number">Project</span>
-            <h2>One app, two connected journeys</h2>
-          </div>
+        <section className="case-study-section tripzy-section" id="tripzy-overview-details">
+          <div className="section-heading"><span className="section-number">01</span><h2>Project overview</h2></div>
           <div className="case-study-two-col">
             <div className="case-study-copy-block">
               <p>The supplied Tripzy screens cover both a passenger ride-discovery experience and a driver onboarding journey. Riders can explore ride and delivery options, including features presented for older adults and disabled people.</p>
@@ -118,43 +116,21 @@ function TripzyCaseStudy() {
           </div>
         </section>
 
-        <section className="case-study-section" id="tripzy-reference">
-          <div className="section-heading">
-            <span className="section-number">01</span>
-            <h2>Reference analysis</h2>
+        <section className="case-study-section tripzy-section" id="tripzy-challenge">
+          <div className="section-heading"><span className="section-number">02</span><h2>Making two journeys clear and accessible</h2></div>
+          <div className="tripzy-challenge-grid">
+            <article className="tripzy-challenge-card">
+              <span>Reference analysis</span>
+              <p>I studied familiar transportation patterns, including booking, location selection, and trip actions. This helped shape a recognizable experience while leaving room to make it simpler and more accessible.</p>
+            </article>
+            <article className="tripzy-challenge-card">
+              <span>Informal feedback</span>
+              <p>Conversations with friends highlighted that complex navigation could be difficult, especially for older adults and people with disabilities.</p>
+            </article>
           </div>
-
-          <div className="case-study-copy-block wide-copy">
-            <p>
-              I used Uber as a reference to understand familiar transportation-app interaction patterns, including how users
-              often navigate booking, location selection, and trip-related actions. I did not copy the interface; instead,
-              I studied the general interaction model to understand what felt familiar and intuitive.
-            </p>
-            <p>
-              This helped me frame the product in a way that felt recognizable while still leaving room to design an
-              experience that was simpler and more accessible.
-            </p>
+          <div className="tripzy-problem-callout">
+            <p>The design opportunity was to reduce friction and make the experience easier to understand while preserving the functionality needed to book, select a ride, and manage a trip.</p>
           </div>
-        </section>
-
-        <section className="case-study-section" id="tripzy-feedback">
-          <div className="section-heading">
-            <span className="section-number">02</span>
-            <h2>Informal feedback</h2>
-          </div>
-
-          <div className="case-study-copy-block wide-copy">
-            <p>
-              During the design process, I asked some friends for feedback and suggestions. Through those informal
-              discussions, I realized that the interface could be improved for users who may find complex navigation
-              difficult, especially older adults and users with disabilities.
-            </p>
-            <p>
-              This feedback was valuable because it highlighted a design opportunity to reduce friction and make the
-              journey easier to understand.
-            </p>
-          </div>
-
           <div className="comparison-grid">
             <article className="comparison-card">
               <h3>Initial approach</h3>
@@ -162,103 +138,25 @@ function TripzyCaseStudy() {
             </article>
             <article className="comparison-card emphasis">
               <h3>Accessibility opportunity</h3>
-              <p>Make the system easier to understand, easier to navigate, and less visually overwhelming for a broader set of users.</p>
+              <p>Make the system easier to understand and navigate, and less visually overwhelming for a broader set of users.</p>
             </article>
           </div>
         </section>
 
-        <section className="case-study-section" id="tripzy-flow">
-          <div className="section-heading">
-            <span className="section-number">03</span>
-            <h2>Design opportunity</h2>
+        <section className="case-study-section tripzy-section" id="tripzy-user-flow">
+          <div className="section-heading"><span className="section-number">03</span><h2>A journey from ride discovery to confirmation</h2></div>
+          <div className="user-flow-grid">
+            <div className="user-flow-card"><span>01</span><h3>Open app</h3><p>The user lands on a focused ride-booking screen with essential actions visible.</p></div>
+            <div className="user-flow-card"><span>02</span><h3>Select trip</h3><p>Pickup and destination details are presented in a simple, easy-to-scan layout.</p></div>
+            <div className="user-flow-card"><span>03</span><h3>Choose option</h3><p>Ride types and accessibility choices are clearly separated and readable.</p></div>
+            <div className="user-flow-card"><span>04</span><h3>Confirm trip</h3><p>The final steps stay concise so users can complete the action confidently.</p></div>
           </div>
-
-          <div className="flow-grid">
-            {opportunitySteps.map((step, index) => (
-              <div className="flow-step" key={step}>
-                <span className="flow-index">0{index + 1}</span>
-                <p>{step}</p>
-                {index < opportunitySteps.length - 1 && <ArrowRight className="flow-arrow" size={18} />}
-              </div>
-            ))}
-          </div>
-
-          <div className="case-study-copy-block wide-copy">
-            <p>
-              The design opportunity was clear: make the experience easier to understand and easier to navigate while
-              still preserving the needed functionality for booking, selecting a ride, and managing the trip.
-            </p>
-          </div>
+          <p className="tripzy-driver-journey">The parallel driver journey covers choosing an earning path, providing documents, and verifying a profile.</p>
         </section>
 
-        <section className="case-study-section" id="tripzy-improvements">
+        <section className="case-study-section tripzy-section" id="tripzy-ui">
           <div className="section-heading">
             <span className="section-number">04</span>
-            <h2>Design improvements</h2>
-          </div>
-
-          <div className="case-study-two-col">
-            <div className="case-study-copy-block">
-              <p>
-                I focused on simplifying the interface by improving hierarchy, readability, and navigation. The goal was
-                to reduce the amount of visual clutter and make actions easier to recognize at a glance.
-              </p>
-              <p>
-                These changes were informed by the feedback I received and by the need to think more carefully about the
-                needs of users who may prefer simpler, more readable interactions.
-              </p>
-            </div>
-
-            <div className="feature-stack">
-              <div className="mini-feature"><Users size={18} /> <span>More understandable journey</span></div>
-              <div className="mini-feature"><Leaf size={18} /> <span>Cleaner layout and hierarchy</span></div>
-              <div className="mini-feature"><Accessibility size={18} /> <span>Accessible interaction decisions</span></div>
-            </div>
-          </div>
-
-          <ul className="design-list">
-            {improvementPoints.map((item) => (
-              <li key={item}>
-                <Check size={18} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="case-study-section" id="tripzy-user-flow">
-          <div className="section-heading">
-            <span className="section-number">05</span>
-            <h2>User flow</h2>
-          </div>
-
-          <div className="user-flow-grid">
-            <div className="user-flow-card">
-              <span>01</span>
-              <h3>Open app</h3>
-              <p>The user lands on a focused ride-booking screen with essential actions visible.</p>
-            </div>
-            <div className="user-flow-card">
-              <span>02</span>
-              <h3>Select trip</h3>
-              <p>Pickup and destination details are presented in a simple, easy-to-scan layout.</p>
-            </div>
-            <div className="user-flow-card">
-              <span>03</span>
-              <h3>Choose option</h3>
-              <p>Ride types and accessibility choices are clearly separated and readable.</p>
-            </div>
-            <div className="user-flow-card">
-              <span>04</span>
-              <h3>Confirm trip</h3>
-              <p>The final steps stay concise and clear so users can complete the action confidently.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="case-study-section" id="tripzy-ui">
-          <div className="section-heading">
-            <span className="section-number">06</span>
             <h2>Passenger and driver screens</h2>
           </div>
 
@@ -274,10 +172,47 @@ function TripzyCaseStudy() {
           </div>
         </section>
 
-        <section className="case-study-section" id="tripzy-learnings">
+        <section className="case-study-section tripzy-section" id="tripzy-decisions">
+          <div className="section-heading"><span className="section-number">05</span><h2>Key UX decisions</h2></div>
+          <div className="case-study-copy-block wide-copy">
+            <p>The design focuses on simpler hierarchy, readable content, and clear navigation so actions are easier to recognize at a glance.</p>
+          </div>
+          <div className="tripzy-decision-grid">
+            {improvementPoints.map((item, index) => (
+              <article key={item}><span>0{index + 1}</span><p>{item}</p></article>
+            ))}
+          </div>
+        </section>
+
+        <section className="case-study-section tripzy-section" id="tripzy-visual-system">
+          <div className="section-heading">
+            <span className="section-number">06</span>
+            <h2>A clear, high-contrast visual system</h2>
+          </div>
+          <div className="tripzy-style-panel">
+            <div className="tripzy-style-intro">
+              <p className="case-study-kicker">Visual system</p>
+              <h3>Simple surfaces keep the ride choices in focus.</h3>
+              <p>The supplied screens pair black typography with white space, soft gray option cards, and blue actions. Colorful ride illustrations help distinguish transport and accessibility choices.</p>
+            </div>
+            <div className="tripzy-palette" aria-label="Approximate palette based on the supplied screens">
+              <div><span className="tripzy-swatch tripzy-swatch-ink" /><strong>Olive ink</strong></div>
+              <div><span className="tripzy-swatch tripzy-swatch-paper" /><strong>Portfolio olive</strong></div>
+              <div><span className="tripzy-swatch tripzy-swatch-surface" /><strong>Warm gold</strong></div>
+              <div><span className="tripzy-swatch tripzy-swatch-blue" /><strong>Warm paper</strong></div>
+            </div>
+          </div>
+          <div className="tripzy-component-grid">
+            {tripzyComponents.map(([title, detail]) => (
+              <article key={title}><h3>{title}</h3><p>{detail}</p></article>
+            ))}
+          </div>
+        </section>
+
+        <section className="case-study-section tripzy-section tripzy-reflection" id="tripzy-learnings">
           <div className="section-heading">
             <span className="section-number">07</span>
-            <h2>Learnings</h2>
+            <h2>Design reflection</h2>
           </div>
 
           <ul className="design-list">
@@ -290,9 +225,12 @@ function TripzyCaseStudy() {
           </ul>
         </section>
 
-        <section className="case-study-footer">
-          <PortfolioButton href={`${import.meta.env.BASE_URL}#/projects/leafora`} variant="secondary">Next: Leafora</PortfolioButton>
-          <PortfolioButton href={`${import.meta.env.BASE_URL}#projects`} variant="secondary">Back to Projects</PortfolioButton>
+        <section className="case-study-footer tripzy-footer">
+          <div><p className="case-study-kicker">Keep exploring</p><h2>More product design work</h2><p>Return to the project collection or view Leafora, another mobile app concept.</p></div>
+          <div className="tripzy-footer-actions">
+            <PortfolioButton href={figmaUrl} target="_blank">View Figma Design</PortfolioButton>
+            <PortfolioButton href={`${import.meta.env.BASE_URL}#projects`} variant="secondary">Back to Projects</PortfolioButton>
+          </div>
         </section>
       </main>
     </>
