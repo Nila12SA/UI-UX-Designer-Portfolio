@@ -23,7 +23,7 @@ function Hero() {
           I create clean, accessible, and engaging digital experiences through UX research, wireframing, prototyping, testing, and refined visual design.
         </p>
         <div className="luxury-hero-actions">
-          <PortfolioButton href={cvFile} target="_blank">
+          <PortfolioButton href={cvFile} download="UI UX Designer Intern.pdf">
             Download Resume
           </PortfolioButton>
           <PortfolioButton onClick={() => scrollToSection("contact")} variant="secondary">
