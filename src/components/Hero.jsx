@@ -1,7 +1,8 @@
 import GoddessVisual from "./GoddessVisual.jsx";
 import PortfolioButton from "./Buttons.jsx";
 import Stats from "./Stats.jsx";
-import cvFile from "/UI-UX-Designer-Intern.pdf";
+
+const cvFile = `${import.meta.env.BASE_URL}UI-UX-Designer-Intern.pdf`;
 
 function Hero() {
   const scrollToSection = (id) => {
