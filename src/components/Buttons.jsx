@@ -11,7 +11,7 @@ function PortfolioButton({ children, download, href, onClick, target, variant = 
 
   if (href) {
     return (
-      <a className={`luxury-button luxury-button-${variant}`} href={href} target={target} download={download}>
+      <a className={`luxury-button luxury-button-${variant}`} href={href} target={target} rel={target === "_blank" ? "noopener noreferrer" : undefined} download={download}>
         {content}
       </a>
     );
